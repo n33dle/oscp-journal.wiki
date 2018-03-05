@@ -123,4 +123,27 @@ Create a list.txt full of names.
 for ip in $(cat list.txt);do host $ip.website.com;done
 ```
 
+**Zone transfer**
 
+```bash
+root@kali:~# host -l <domain name> <dns server address>
+```
+
+Clean it up:
+```bash
+root@kali:~# host -t ns website.com | cut -d " " -f 4
+```
+
+**DNSRecon**
+
+```bash
+root@kali:~# dnsrecon -d website.com -t axfr
+```
+
+**DNSEnum**
+
+```bash
+root@kali:~# dnsenum website.me
+```
+
+### Port Scanning
