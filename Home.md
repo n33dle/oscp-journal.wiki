@@ -53,3 +53,18 @@ Restrict IP connection
 ```bash
 ncat --exec cmd.exe --allow x.x.x.x -vln 444 --ssl  
 ```
+
+### Wireshark/tcpdump
+
+Display filter:
+```
+tcp.port == 110
+```
+
+Filter traffic on a specific port
+```
+tcpdump -i <int> -n port 110
+```
+
+
+
