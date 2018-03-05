@@ -177,6 +177,15 @@ Perform a quick service discovery on a list of IPs and output to another list ag
 root@kali:~# nmap -v -sV --top-ports=10 -iL <inputfilename.txt> -oG <outputfilename.txt>
 ```
 
+Quick web sweep:
+```bash
+root@kali:~# nmap -p 80 <iprange>
+```
+
+OS Fingerprint:
+```bash
+root@kali:~# nmap -O <ip>
+```
 
 ### SMB Enumeration
 
