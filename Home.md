@@ -150,3 +150,11 @@ root@kali:~# dnsenum website.me
 
 
 > WORK IN PROGRESS
+
+
+**NMAP**
+
+Ping scan and output to file
+```bash
+root@kali:~# nmap -sn -oG nmap-ping-sweep-lab-range.txt <ip or range>
+```
