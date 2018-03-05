@@ -66,5 +66,61 @@ Filter traffic on a specific port
 tcpdump -i <int> -n port 110
 ```
 
+### Google-Fu
+
+```
+site:website.com
+inurl:website.com "admin"
+site:website.com filetype:docx
+```
+## Enumeration
+
+### Email Harvester
+
+```bash
+root@kali:~# theharvester -d website.com -b google >google.txt
+```
+
+### whois
+
+```bash
+root@kali:~# whois website.com
+```
+
+Reverse lookups:
+```bash
+root@kali:~# whois x.x.x.x
+```
+
+### Recon-ng
+
+```bash
+root@kali:~# recon-ng
+[recon-ng][default] > use recon/domains-contacts/whois_pocs
+[recon-ng][default][whois_pocs] > show options
+[recon-ng][default][whois_pocs] > set SOURCE website.com
+[recon-ng][default][whois_pocs] > run
+```
+
+Search for vulnerabilties:
+```bash
+use recon/domains-vulnerabilities/....
+```
+
+### DNS
+
+**host**
+
+```bash
+root@kali:~# host -t mx website.com
+root@kali:~# host -t ns website.com
+```
+
+Check against subdomains from a list:
+Create a list.txt full of names.
+
+```bash
+for ip in $(cat list.txt);do host $ip.website.com;done
+```
 
 
