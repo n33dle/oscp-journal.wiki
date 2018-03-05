@@ -187,6 +187,11 @@ OS Fingerprint:
 root@kali:~# nmap -O <ip>
 ```
 
+Sometimes if a host is UP but reports down. Add --disable-arp-ping:
+```bash
+nmap -v -p 445 --script=smb-vuln-* --script-args=unsafe-1 <ip> **--disable-arp-ping**
+```
+
 ### SMB Enumeration
 
 Check for smb vuln:
