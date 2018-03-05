@@ -148,13 +148,35 @@ root@kali:~# dnsenum website.me
 
 ### Port Scanning
 
+nc connect/tcp scanning:
+```bash
+root@kali:~# nc -nvv -w 1 -z <ip> <port-range>
+```
 
-> WORK IN PROGRESS
+nc udp scanning
+```bash
+root@kali:~# nc -nv -u -z -w 1 <ip> <port-range>
+```
+
 
 
 **NMAP**
 
-Ping scan and output to file
+Ping scan and output to a grepable file
 ```bash
-root@kali:~# nmap -sn -oG nmap-ping-sweep-lab-range.txt <ip or range>
+root@kali:~# nmap -sn -oG <filename.txt> <ip or range>
 ```
+
+Cleanup results:
+```bash
+root@kali:~# grep Up <filename.txt> | cut -d " " -f 2 > <final-filename.txt>
+```
+
+Perform a quick service discovery on a list of IPs and output to another list against top 10 ports
+```bash
+root@kali:~# nmap -v -sV --top-ports=10 -iL <inputfilename.txt> -oG <outputfilename.txt>
+```
+
+> WORK IN PROGRESS
+> WORK IN PROGRESS
+> WORK IN PROGRESS
