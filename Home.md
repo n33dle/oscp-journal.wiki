@@ -194,9 +194,22 @@ Check for smb vuln:
 nmap -v -p 139,445 --script=smb-vuln-* --script-args=unsafe=1 -iL <filename.txt>
 ```
 
-Check for smb vuln:
+Nmap SMB scripts:
 ```bash
-nbtscan -f <filename.txt>
+root@kali:~# ls -l /usr/share/nmap/scripts/smb*
+```
+
+Nmap NSE safe options:
+```bash
+unsafe == 1: kinda-safe
+unsafe == 2: very unsafe
+unsafe == anything_else: very safe
+```
+
+nbtscan (NetBIOS scanner)
+```bash
+root@kali:~# nbtscan -f <filename.txt>
+root@kali:~# nbtscan -r <ip/cidr>
 ```
 
 Enum4linux bash-loop:
