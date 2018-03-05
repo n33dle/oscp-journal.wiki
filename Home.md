@@ -177,6 +177,25 @@ Perform a quick service discovery on a list of IPs and output to another list ag
 root@kali:~# nmap -v -sV --top-ports=10 -iL <inputfilename.txt> -oG <outputfilename.txt>
 ```
 
+
+### SMB Enumeration
+
+Check for smb vuln:
+```bash
+nmap -v -p 139,445 --script=smb-vuln-* --script-args=unsafe=1 -iL <filename.txt>
+```
+
+Check for smb vuln:
+```bash
+nbtscan -f <filename.txt>
+```
+
+Enum4linux bash-loop:
+```bash
+for targets in $(cat <filename.txt>); do enum4linux $targets; done
+```
+
+
 > WORK IN PROGRESS
 > WORK IN PROGRESS
 > WORK IN PROGRESS
