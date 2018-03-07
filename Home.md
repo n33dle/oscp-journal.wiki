@@ -134,6 +134,14 @@ Clean it up:
 root@kali:~# host -t ns website.com | cut -d " " -f 4
 ```
 
+In windows, using nslookup:
+```bash
+nslookup
+set type=any 
+ls -d website.comt > dns.website.com 
+exit 
+```
+
 **DNSRecon**
 
 ```bash
