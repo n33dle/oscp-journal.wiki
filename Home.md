@@ -207,6 +207,12 @@ Sometimes if a host is UP but reports down. Add --disable-arp-ping:
 nmap -v -p 445 --script=smb-vuln-* --script-args=unsafe-1 <ip> **--disable-arp-ping**
 ```
 
+Below scan performs OS detection, service enumeration, output to an xml-based file, use the default nmap style-sheet, provide nmap's reasoning and output in verbose mode. This scan can take some time, but provides a nice report that easy to view within a browser.
+
+```bash
+nmap -O -sV -T5 -oX /output/to/file --stylesheet=/usr/share/nmap/nmap.xsl --reason -vv <target ip/range/cidr>
+```
+
 ### SMB Enumeration
 
 Check for smb vuln:
