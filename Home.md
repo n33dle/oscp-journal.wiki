@@ -66,6 +66,13 @@ Filter traffic on a specific port
 tcpdump -i <int> -n port 110
 ```
 
+```
+tcpdump -i tap0 -nn
+
+-n     Don’t convert host addresses to names.  This can be used to avoid DNS lookups.
+-nn    Don’t convert protocol and port numbers etc. to names either.
+```
+
 ### Google-Fu
 
 ```
