@@ -264,7 +264,24 @@ Enum4linux bash-loop:
 for targets in $(cat <filename.txt>); do enum4linux $targets; done
 ```
 
+### SNMP Enum
 
+Enumerating Windows Users:
+```bash
+root@kali:~# snmpwalk -c public -v1 <ip> 1.3.6.1.4.1.77.1.2.25
+```
+Enumerating Running Windows Processes:
+```bash
+root@kali:~# snmpwalk -c public -v1 <ip> 1.3.6.1.2.1.25.4.2.1.2
+```
+Enumerating Open TCP Ports:
+```bash
+root@kali:~# snmpwalk -c public -v1 <ip> 1.3.6.1.2.1.6.13.1.3
+```
+Enumerating Installed Software:
+```bash
+root@kali:~# snmpwalk -c public -v1 <ip> 1.3.6.1.2.1.25.6.3.1.2
+```
 > WORK IN PROGRESS
 > WORK IN PROGRESS
 > WORK IN PROGRESS
