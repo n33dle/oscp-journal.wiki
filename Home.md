@@ -101,6 +101,30 @@ site:website.com filetype:docx
 550 Permission denied
 ```
 
+### FTP
+
+Connect in passive mode:
+```
+ftp -p <ip>
+```
+Change to binary mode when uploading/downloading files.
+If this isn't done, files move in ascii mode, which can cause issues with corrupting the files.
+```
+binary
+```
+Upload a file:
+```
+put <file>
+```
+Download a file:
+```
+mget <file>
+```
+
+Some things to remember:
+* FTP may only accept certain file types
+* May only access certain file sizes
+
 ## Enumeration
 
 ### Email Harvester
